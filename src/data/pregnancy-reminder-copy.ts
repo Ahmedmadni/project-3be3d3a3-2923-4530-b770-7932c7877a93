@@ -1,0 +1,18 @@
+import { pregnancyVisits } from "./pregnancy-journey";
+import type { PregnancyAppointmentKind } from "@/types/medical";
+
+export const pregnancyAppointmentKinds: PregnancyAppointmentKind[] = ["test", "vaccine", "visit"];
+export const pregnancyAppointmentTemplates = pregnancyVisits.map((visit) => ({ id: visit.id, kind: visit.kind, title: visit.title }));
+
+export const pregnancyReminderCopy = {
+  ar: {
+    title: "مواعيد الفحوصات والتطعيمات", draft: "تجهيز مؤقت", notice: "المواعيد هنا مؤقتة وتُفقد عند مغادرة الصفحة أو إعادة تحميلها. الحفظ الدائم والإشعارات التلقائية غير مفعّلين؛ لا تعتمدي على هذه القائمة وحدها لتذكيركِ.",
+    add: "إضافة موعد", edit: "تعديل الموعد", remove: "حذف الموعد", confirmRemove: "حذف هذا الموعد المؤقت؟", done: "تم الموعد", undo: "إعادة إلى المواعيد القادمة", cancel: "إلغاء", save: "إضافة إلى القائمة المؤقتة", update: "تحديث الموعد المؤقت",
+    kind: "نوع الموعد", kinds: { test: "فحص", vaccine: "تطعيم", visit: "زيارة متابعة" }, template: "الموعد", custom: "موعد آخر", name: "اسم الموعد", date: "تاريخ الموعد ووقته", timing: "التوقيت حسب جهازكِ", lead: "التذكير المقترح", dayBefore: "قبل الموعد بـ24 ساعة", atTime: "عند الموعد", preview: "وقت التذكير المقترح", inactive: "غير مفعّل", enable: "الإشعارات غير مفعّلة", next: "أقرب موعد قادم", empty: "لا توجد مواعيد مُضافة بعد.", appointment: "الموعد", status: "الحالة", actions: "الإجراءات", upcoming: "قادم", past: "راجعي الموعد", complete: "تم", duplicate: "هذا الموعد موجود بالفعل في القائمة.", invalid: "أدخلي اسمًا وتاريخًا صحيحين لموعد قادم.", vaccineNote: "أدخلي فقط موعد التطعيم المتفق عليه مع فريق الحمل؛ نوع اللقاح وملاءمته وتوقيته يحددها المختص وفق البرنامج المحلي.", careNote: "اختيار الفحص أو إدخال موعده لا يعني أنه مطلوب لكِ. اعتمدي المواعيد التي حددها فريق الحمل، ولا تنتظري الموعد عند علامات الخطر.",
+  },
+  en: {
+    title: "Examination and vaccination appointments", draft: "Temporary planning", notice: "These appointments are temporary and are lost when you leave or reload the page. Permanent saving and automatic notifications are not enabled; do not rely on this list alone for reminders.",
+    add: "Add appointment", edit: "Edit appointment", remove: "Delete appointment", confirmRemove: "Delete this temporary appointment?", done: "Mark completed", undo: "Mark upcoming", cancel: "Cancel", save: "Add to temporary list", update: "Update temporary appointment",
+    kind: "Appointment type", kinds: { test: "Examination", vaccine: "Vaccination", visit: "Care visit" }, template: "Appointment", custom: "Other appointment", name: "Appointment name", date: "Appointment date and time", timing: "Time on your device", lead: "Proposed reminder", dayBefore: "24 hours before", atTime: "At appointment time", preview: "Proposed reminder time", inactive: "Not enabled", enable: "Notifications not enabled", next: "Next upcoming appointment", empty: "No appointments added yet.", appointment: "Appointment", status: "Status", actions: "Actions", upcoming: "Upcoming", past: "Review appointment", complete: "Completed", duplicate: "This appointment is already on your list.", invalid: "Enter a name and a valid future appointment date.", vaccineNote: "Only enter a vaccination appointment agreed with your maternity team. A professional determines vaccine suitability and timing under local guidance.", careNote: "Selecting an examination or adding its date does not mean you need it. Follow appointments agreed with your maternity team; never wait for an appointment with warning signs.",
+  },
+};

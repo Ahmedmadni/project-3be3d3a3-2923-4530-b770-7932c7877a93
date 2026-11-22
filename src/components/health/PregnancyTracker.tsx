@@ -15,6 +15,7 @@ import { localDate, pregnancyProgress } from "@/lib/pregnancy";
 import pregnancyImage from "@/assets/pregnancy-care.jpg";
 import { PregnancyEducation } from "./PregnancyEducation";
 import { PregnancyDateSettings, type PregnancyDateValues } from "./PregnancyDateSettings";
+import { PregnancyReminderPlanner } from "./PregnancyReminderPlanner";
 
 const moods = ["good", "okay", "tired"] as const;
 const symptoms = ["nausea", "fatigue", "backache", "heartburn"] as const;
@@ -104,6 +105,7 @@ export function PregnancyTracker() {
       <p className="mt-2 text-sm leading-7">{c.warning}</p>
       <Button asChild variant="destructive" className="mt-3"><Link to="/emergency">{c.emergency}</Link></Button>
     </section>
+    <PregnancyReminderPlanner identity={user?.id} />
     {busy ? <p role="status">{c.loading}</p> : tracking.isError ? <div role="alert"><p>{c.error}</p><Button onClick={() => tracking.refetch()} className="mt-3">{c.retry}</Button></div> : <>
       {!profile && <section className="border-y border-border py-6">
         <h2 className="text-xl font-extrabold">{c.personalize}</h2><p className="mb-5 mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">{c.personalizeHelp}</p>

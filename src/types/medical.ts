@@ -18,6 +18,15 @@ export type Profile = Tables<"profiles">;
 export type SymptomSessionRow = Tables<"symptom_sessions">;
 export type PregnancyTracking = Tables<"pregnancy_tracking">;
 export type PregnancyDailyEntry = Tables<"pregnancy_daily_entries">;
+export type PregnancyAppointmentKind = "test" | "vaccine" | "visit";
+export interface PregnancyAppointmentDraft {
+  id: string;
+  title: string;
+  kind: PregnancyAppointmentKind;
+  appointmentAt: string; // ISO instant; selected in the device's local time
+  leadHours: 0 | 24;
+  completed: boolean;
+}
 export type PregnancyGuidanceCategory = "food" | "activity" | "care" | "medicine";
 export type PregnancyGuidanceStatus = "avoid" | "conditional" | "recommended";
 export interface PregnancyGuidanceItem {
