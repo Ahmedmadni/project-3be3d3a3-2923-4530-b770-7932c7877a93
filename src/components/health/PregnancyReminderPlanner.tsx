@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
-import { BellOff, CalendarDays, Check, Clock, Pencil, Plus, ShieldCheck, Trash2, Undo2 } from "lucide-react";
+import { BellOff, CalendarDays, CalendarPlus, Check, Clock, Pencil, Plus, ShieldCheck, Trash2, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { pregnancyAppointmentKinds, pregnancyAppointmentTemplates, pregnancyReminderCopy } from "@/data/pregnancy-reminder-copy";
 import { appointmentFromLocal, appointmentStatus, duplicateAppointment, reminderTime, validateAppointment } from "@/lib/pregnancy-reminder-planner";
+import { downloadPregnancyCalendar } from "@/lib/pregnancy-calendar";
 import type { PregnancyAppointmentDraft, PregnancyAppointmentKind } from "@/types/medical";
 import { useI18n } from "@/i18n";
 
@@ -36,6 +37,8 @@ export function PregnancyReminderPlanner({ identity }: { identity?: string }) {
   const displayDate = (value: string) => new Intl.DateTimeFormat(lang === "ar" ? "ar-SA-u-ca-gregory" : "en-GB", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value));
   const sorted = [...rows].sort((a, b) => a.appointmentAt.localeCompare(b.appointmentAt));
   const next = now ? sorted.find((row) => appointmentStatus(row, now) === "upcoming") : null;
+  const upcoming = now ? sorted.filter((row) => appointmentStatus(row, now) === "upcoming") : [];
+  const exportCalendar = (items: PregnancyAppointmentDraft[]) => downloadPregnancyCalendar(items, { summary: c.calendarEvent, calendarName: c.calendarName });
   const instant = appointmentFromLocal(date);
   const startEdit = (row?: PregnancyAppointmentDraft) => {
     setEditingId(row?.id); setTitle(row?.title || ""); setKind(row?.kind || "test"); setTemplate("custom");
@@ -48,15 +51,20 @@ export function PregnancyReminderPlanner({ identity }: { identity?: string }) {
       <Button disabled={!now} onClick={() => startEdit()}><Plus className="size-4" />{c.add}</Button>
     </div>
     <p className="flex items-start gap-2 border-s-2 border-accent ps-3 text-sm leading-7 text-muted-foreground"><ShieldCheck className="mt-1 size-4 shrink-0 text-accent" />{c.notice}</p>
+    <div className="space-y-2">
+      <Button variant="outline" disabled={!upcoming.length} onClick={() => exportCalendar(upcoming)}><CalendarPlus className="size-4" />{c.calendarAll}</Button>
+      <p className="max-w-3xl text-xs leading-6 text-muted-foreground">{c.calendarHelp}</p>
+    </div>
     {next && <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"><p className="font-semibold text-primary">{c.next}</p><p className="break-words font-bold">{next.title}</p><time dateTime={next.appointmentAt} className="text-muted-foreground">{displayDate(next.appointmentAt)}</time></div>}
     {!rows.length ? <p className="py-5 text-center text-sm text-muted-foreground">{c.empty}</p> : <Table className="min-w-[650px] table-fixed" aria-label={c.title}>
-      <TableHeader><TableRow><TableHead className="w-[25%] text-start">{c.appointment}</TableHead><TableHead className="w-[25%] text-start">{c.date}</TableHead><TableHead className="w-[24%] text-start">{c.preview}</TableHead><TableHead className="text-start">{c.status}</TableHead><TableHead className="w-32 text-start">{c.actions}</TableHead></TableRow></TableHeader>
+      <TableHeader><TableRow><TableHead className="w-[25%] text-start">{c.appointment}</TableHead><TableHead className="w-[25%] text-start">{c.date}</TableHead><TableHead className="w-[24%] text-start">{c.preview}</TableHead><TableHead className="text-start">{c.status}</TableHead><TableHead className="w-40 text-start">{c.actions}</TableHead></TableRow></TableHeader>
       <TableBody>{sorted.map((row) => <TableRow key={row.id}>
         <TableCell className="break-words py-4"><p className="font-bold">{row.title}</p><p className="mt-1 text-xs text-muted-foreground">{c.kinds[row.kind]}</p></TableCell>
         <TableCell><time dateTime={row.appointmentAt}>{displayDate(row.appointmentAt)}</time></TableCell>
         <TableCell><p>{displayDate(reminderTime(row.appointmentAt, row.leadHours))}</p><p className="mt-1 text-xs text-muted-foreground">{c.inactive}</p></TableCell>
         <TableCell className={row.completed ? "text-success" : "text-muted-foreground"}>{now ? c[appointmentStatus(row, now)] : c.upcoming}</TableCell>
         <TableCell><div className="flex items-center gap-1">
+          <Button size="icon" variant="ghost" title={c.calendar} aria-label={`${c.calendar}: ${row.title}`} disabled={!now || appointmentStatus(row, now) !== "upcoming"} onClick={() => exportCalendar([row])}><CalendarPlus className="size-4" /></Button>
           <Button size="icon" variant="ghost" title={c.edit} aria-label={`${c.edit}: ${row.title}`} onClick={() => startEdit(row)}><Pencil className="size-4" /></Button>
           <Button size="icon" variant="ghost" title={row.completed ? c.undo : c.done} aria-label={`${row.completed ? c.undo : c.done}: ${row.title}`} onClick={() => setRows((items) => items.map((item) => item.id === row.id ? { ...item, completed: !item.completed } : item))}>{row.completed ? <Undo2 className="size-4" /> : <Check className="size-4" />}</Button>
           <Button size="icon" variant="ghost" title={c.remove} aria-label={`${c.remove}: ${row.title}`} onClick={() => { if (window.confirm(c.confirmRemove)) setRows((items) => items.filter((item) => item.id !== row.id)); }}><Trash2 className="size-4" /></Button>
