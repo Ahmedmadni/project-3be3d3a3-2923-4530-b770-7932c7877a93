@@ -15,6 +15,13 @@
       "when": 1794285426890,
       "tag": "0001_pregnancy_personalization_conception_date",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797151938930,
+      "tag": "0002_fix_selected_content_security",
+      "breakpoints": true
     }
   ]
 }

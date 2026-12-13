@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Content publication uses fixed SQL branches for governed entity types, with database admin/approval checks and audit; public reference reads follow content visibility and settings use an explicit public-key allowlist to prevent privilege bypass and draft disclosure.
 - Domain types live in src/types/medical.ts; mock data in src/data/* — never inline data in components (swap to DB later).
 - Emergency numbers and locale/dir only in src/config/app.ts — single source for future settings/DB.
 - Triage goes through RedFlagEngine (src/lib/red-flag-engine.ts); emergency always bypasses results.
