@@ -117,6 +117,40 @@
   h1, h2, h3 { font-family: var(--font-display); }
 }
 
+/* Unlayered so utility focus resets cannot hide keyboard focus. */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  :where(button, a[href], select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), summary, [role="button"]) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  /* Inline text links need a box for their touch target. */
+  :where(p, li) > a[href] {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  :where(label:has(> input[type="checkbox"]), label:has(> input[type="radio"])) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  :where([role="tablist"]) {
+    min-block-size: 52px;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 @utility glass {
   background: var(--glass);
   backdrop-filter: blur(20px) saturate(1.4);
