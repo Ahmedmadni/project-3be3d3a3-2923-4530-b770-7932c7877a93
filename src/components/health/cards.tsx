@@ -140,8 +140,8 @@ export function EmergencyAlert({ className, number = appConfig.emergencyFallback
     <div className={cn("flex items-center gap-3 rounded-2xl bg-destructive-soft p-4 text-sm", className)}>
       <AlertTriangle className="size-5 shrink-0 text-destructive" />
       <p className="flex-1">{t("emergency.callNow")}</p>
-      <a href={`tel:${number}`} className="inline-flex items-center gap-1.5 rounded-full bg-destructive px-3 py-1.5 font-semibold text-destructive-foreground">
-        <Phone className="size-3.5" /> {number}
+      <a href={`tel:${number}`} aria-label={t("emergency.callAmbulance", { number })} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-destructive px-3 py-1.5 font-semibold text-destructive-foreground">
+        <Phone aria-hidden="true" className="size-3.5" /> {number}
       </a>
     </div>
   );
