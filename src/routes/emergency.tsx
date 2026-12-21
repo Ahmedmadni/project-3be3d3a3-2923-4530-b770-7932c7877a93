@@ -496,7 +496,7 @@ function ProfessionalEmergencyPath({
         <h3 className="font-bold">{t("emergency.handoverTitle")}</h3>
         <p className="mt-1 text-xs text-muted-foreground">{t("emergency.handoverHint")}</p>
         <pre dir="ltr" className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl bg-background p-3 text-xs leading-6 ring-1 ring-border">{handover}</pre>
-        <button type="button" onClick={onCopy} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
+        <button type="button" onClick={onCopy} aria-live="polite" className="mt-3 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
           {copied ? <CheckCircle2 className="size-4" /> : <Copy className="size-4" />}
           {copied ? t("emergency.copied") : t("emergency.copyHandover")}
         </button>
