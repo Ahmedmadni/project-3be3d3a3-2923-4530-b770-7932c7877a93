@@ -98,7 +98,7 @@ export function SourceLinker({
                 <div><b>{source.title}</b>{source.organization ? <span className="mr-2 text-xs text-muted-foreground">{source.organization}</span> : null}</div>
                 <div className="flex items-center gap-3">
                   {source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="text-primary"><ExternalLink className="size-4" /></a> : null}
-                  <button type="button" onClick={() => remove.mutate(source.id)} className="text-destructive"><Trash2 className="size-4" /></button>
+                  <button type="button" aria-label="حذف ربط المصدر" onClick={() => remove.mutate(source.id)} className="text-destructive"><Trash2 className="size-4" /></button>
                 </div>
               </div>
             );
