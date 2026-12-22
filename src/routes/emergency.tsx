@@ -337,7 +337,7 @@ function PublicEmergencyPath({
 
       <div className="mt-5 space-y-3">
         {questions.map((question) => (
-          <div key={question.key} className="rounded-2xl bg-card p-4 ring-1 ring-border">
+          <div key={question.key} role="group" aria-label={question.label} className="rounded-2xl bg-card p-4 ring-1 ring-border">
             <p className="text-sm font-bold">{question.label}</p>
             <div className="mt-3 grid grid-cols-3 gap-2">
               <AnswerButton selected={answers[question.key] === "yes"} onClick={() => onAnswer(question.key, "yes")}>{t("emergency.yes")}</AnswerButton>
@@ -353,7 +353,7 @@ function PublicEmergencyPath({
           <h3 className="text-sm font-extrabold">{t("emergency.scenarioQuestions")}</h3>
           <div className="mt-3 space-y-3">
             {activeScenario.publicQuestionIds.map((id) => (
-              <div key={id} className="rounded-2xl bg-card p-4 ring-1 ring-border">
+              <div key={id} role="group" aria-label={t(`emergency.q.${id}` as never)} className="rounded-2xl bg-card p-4 ring-1 ring-border">
                 <p className="text-sm font-bold">{t(`emergency.q.${id}` as never)}</p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <AnswerButton selected={scenarioAnswers[id] === "yes"} onClick={() => onScenarioAnswer(id, "yes")}>{t("emergency.yes")}</AnswerButton>
@@ -419,7 +419,7 @@ function ProfessionalEmergencyPath({
   const { t } = useI18n();
   const activeScenario = getEmergencyScenario(scenario);
   const yesNoUnknown = (key: "airwayConcern" | "breathingConcern" | "circulationConcern", label: string) => (
-    <div className="rounded-2xl bg-card p-4 ring-1 ring-border">
+    <div role="group" aria-label={label} className="rounded-2xl bg-card p-4 ring-1 ring-border">
       <p className="text-sm font-bold">{label}</p>
       <div className="mt-3 grid grid-cols-3 gap-2">
         <AnswerButton selected={assessment[key] === "yes"} onClick={() => setField(key, "yes")}>{t("emergency.yes")}</AnswerButton>
