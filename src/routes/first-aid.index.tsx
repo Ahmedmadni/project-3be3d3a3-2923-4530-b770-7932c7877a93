@@ -114,6 +114,7 @@ function FirstAid() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          aria-label={t("firstAid.search")}
           placeholder={t("firstAid.search")}
           className={cn(
             "w-full rounded-2xl border border-input bg-card py-3.5 text-sm outline-none focus:ring-2 focus:ring-ring",
