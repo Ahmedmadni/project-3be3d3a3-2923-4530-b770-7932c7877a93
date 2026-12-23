@@ -159,7 +159,7 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
 
 export function LoadingState() {
   const { t } = useI18n();
-  return <div className="glass animate-pulse rounded-3xl p-8 text-center text-sm text-muted-foreground">{t("common.loading")}</div>;
+  return <div role="status" className="glass animate-pulse rounded-3xl p-8 text-center text-sm text-muted-foreground">{t("common.loading")}</div>;
 }
 
 export function ErrorState({ text }: { text?: string }) {
