@@ -245,6 +245,7 @@ export const ar = {
   "reset.updateFailed": "تعذر التحديث، اطلب رابطًا جديدًا.",
   "reset.save": "حفظ",
   "a11y.skipToContent": "تخطي إلى المحتوى الرئيسي",
+  "a11y.footer": "تذييل الصفحة",
   "emergency.title": "قد تحتاج إلى مساعدة طبية عاجلة",
   "emergency.description": "بعض المعلومات التي أدخلتها قد تكون مرتبطة بحالة تحتاج إلى تقييم طبي عاجل.",
   "emergency.callAmbulance": "الاتصال بالإسعاف {number}",

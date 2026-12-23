@@ -248,6 +248,7 @@ export const en: Dict = {
   "reset.updateFailed": "We couldn't update the password. Request a new recovery link.",
   "reset.save": "Save",
   "a11y.skipToContent": "Skip to main content",
+  "a11y.footer": "Page footer",
   "emergency.title": "You may need urgent medical help",
   "emergency.description": "Some of the information you entered may be linked to a condition that needs urgent medical evaluation.",
   "emergency.callAmbulance": "Call ambulance {number}",
