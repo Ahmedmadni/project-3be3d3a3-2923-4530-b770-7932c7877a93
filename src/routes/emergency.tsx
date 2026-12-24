@@ -136,7 +136,7 @@ function Emergency() {
         <div className="mt-6 space-y-3">
           <a
             href={`tel:${ambulance}`}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-destructive py-4 font-bold text-destructive-foreground shadow-danger"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-destructive min-h-11 min-w-11 py-4 font-bold text-destructive-foreground shadow-danger"
           >
             <Phone className="size-5" /> {t("emergency.callAmbulance", { number: ambulance })}
           </a>
@@ -384,7 +384,7 @@ function PublicEmergencyPath({
       ) : null}
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <a href={`tel:${ambulance}`} className="flex items-center justify-center gap-2 rounded-2xl bg-destructive py-3.5 font-bold text-destructive-foreground">
+        <a href={`tel:${ambulance}`} className="flex items-center justify-center gap-2 rounded-2xl bg-destructive min-h-11 min-w-11 py-3.5 font-bold text-destructive-foreground">
           <Phone className="size-5" /> {t("emergency.callAmbulance", { number: ambulance })}
         </a>
         <Link to="/first-aid" className="flex items-center justify-center gap-2 rounded-2xl bg-card py-3.5 font-semibold ring-1 ring-border">
@@ -502,7 +502,7 @@ function ProfessionalEmergencyPath({
         </button>
       </div>
 
-      <a href={`tel:${ambulance}`} className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-destructive py-3.5 font-bold text-destructive-foreground">
+      <a href={`tel:${ambulance}`} className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-destructive min-h-11 min-w-11 py-3.5 font-bold text-destructive-foreground">
         <Phone className="size-5" /> {t("emergency.callAmbulance", { number: ambulance })}
       </a>
     </section>
