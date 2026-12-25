@@ -162,9 +162,18 @@ export function LoadingState() {
   return <div role="status" className="glass animate-pulse rounded-3xl p-8 text-center text-sm text-muted-foreground">{t("common.loading")}</div>;
 }
 
-export function ErrorState({ text }: { text?: string }) {
+export function ErrorState({ text, onRetry }: { text?: string; onRetry?: () => void }) {
   const { t } = useI18n();
-  return <div className="rounded-3xl bg-destructive-soft p-6 text-center text-sm text-destructive">{text ?? t("common.loadError")}</div>;
+  return (
+    <div className="rounded-3xl bg-destructive-soft p-6 text-center text-sm text-destructive">
+      <p>{text ?? t("common.loadError")}</p>
+      {onRetry ? (
+        <button type="button" onClick={onRetry} className="mt-4 min-h-11 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+          {t("common.retry")}
+        </button>
+      ) : null}
+    </div>
+  );
 }
 
 function WhySection({ result, name, fallback, meta }: {

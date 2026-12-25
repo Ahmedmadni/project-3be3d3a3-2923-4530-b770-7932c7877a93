@@ -214,6 +214,7 @@ export const en: Dict = {
   "firstAid.action": "What should I do?",
   "emergency.callNow": "If there is immediate danger, call emergency medical services now.",
   "common.loadError": "Unable to load the data. Please try again.",
+  "common.retry": "Try again",
   "medical.disclaimerLabel": "Medical disclaimer",
   "medical.globalDisclaimer": "Health Indicator is for guidance and education only. It does not provide a diagnosis or treatment, does not guarantee that every item of information is complete or error-free, and does not replace evaluation by a qualified clinician. Use of an external or technical source does not make it clinical evidence. If an emergency is suspected, seek medical help immediately and do not delay because of the app.",
   "medical.footerDisclaimer": "By using the app, you acknowledge that its content is guidance only and is not a diagnosis, prescription, or substitute for professional medical care.",

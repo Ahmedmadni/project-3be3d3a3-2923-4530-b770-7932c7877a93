@@ -243,7 +243,7 @@ function MeasurementsPage() {
   }, [types, latestByType]);
 
   if (authLoading || typesQuery.isLoading) return <LoadingState />;
-  if (typesQuery.error) return <ErrorState text="تعذر تحميل القياسات الصحية." />;
+  if (typesQuery.error) return <ErrorState text="تعذر تحميل القياسات الصحية." onRetry={() => typesQuery.refetch()} />;
 
   return (
     <div className="mx-auto max-w-5xl">
