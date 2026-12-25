@@ -97,7 +97,7 @@ export function SourceLinker({
               <div key={source.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <div><b>{source.title}</b>{source.organization ? <span className="mr-2 text-xs text-muted-foreground">{source.organization}</span> : null}</div>
                 <div className="flex items-center gap-3">
-                  {source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="text-primary"><ExternalLink className="size-4" /></a> : null}
+                  {source.url ? <a href={source.url} aria-label={`فتح المصدر الطبي: ${source.title} (في نافذة جديدة)`} target="_blank" rel="noreferrer" className="text-primary"><ExternalLink className="size-4" /></a> : null}
                   <button type="button" aria-label="حذف ربط المصدر" onClick={() => remove.mutate(source.id)} className="text-destructive"><Trash2 className="size-4" /></button>
                 </div>
               </div>
