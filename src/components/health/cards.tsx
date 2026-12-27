@@ -165,7 +165,7 @@ export function LoadingState() {
 export function ErrorState({ text, onRetry }: { text?: string; onRetry?: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="rounded-3xl bg-destructive-soft p-6 text-center text-sm text-destructive">
+    <div role="alert" className="rounded-3xl bg-destructive-soft p-6 text-center text-sm text-destructive">
       <p>{text ?? t("common.loadError")}</p>
       {onRetry ? (
         <button type="button" onClick={onRetry} className="mt-4 min-h-11 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
