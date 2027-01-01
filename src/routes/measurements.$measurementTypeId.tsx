@@ -156,7 +156,7 @@ function MeasurementDetailPage() {
   );
 
   if (authLoading || typeQuery.isLoading) return <LoadingState />;
-  if (typeQuery.error) return <ErrorState text="تعذر تحميل نوع القياس." />;
+  if (typeQuery.error) return <ErrorState text="تعذر تحميل نوع القياس." onRetry={() => typeQuery.refetch()} />;
   if (!typeQuery.data) {
     return (
       <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
