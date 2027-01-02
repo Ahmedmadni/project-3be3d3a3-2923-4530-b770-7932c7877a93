@@ -133,7 +133,7 @@ function Home() {
               <span className={cn("grid size-12 place-items-center rounded-2xl", iconClass)}>
                 <Icon className="size-6" strokeWidth={1.9} />
               </span>
-              <img src={sticker} alt="" width={816} height={816} loading="lazy" className="pointer-events-none absolute end-3 top-3 size-20 object-contain opacity-80 transition-transform group-hover:scale-105" />
+              <img src={sticker} alt="" width={816} height={816} loading="lazy" decoding="async" className="pointer-events-none absolute end-3 top-3 size-20 object-contain opacity-80 transition-transform group-hover:scale-105" />
               <h3 className="mt-5 text-lg font-extrabold">{t(title)}</h3>
               <p className="mt-2 flex-1 text-sm leading-7 text-muted-foreground">{t(desc)}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary">
@@ -149,7 +149,7 @@ function Home() {
         <h2 className="mb-3 text-base font-extrabold">{t("home.quickTitle")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Link to="/first-aid" className="glass flex items-center gap-4 rounded-3xl p-4 transition hover:-translate-y-0.5">
-            <img src={firstAidSticker} alt="" width={816} height={816} loading="lazy" className="size-16 shrink-0 object-contain" />
+            <img src={firstAidSticker} alt="" width={816} height={816} loading="lazy" decoding="async" className="size-16 shrink-0 object-contain" />
             <div className="min-w-0">
               <h3 className="font-bold">{t("home.quickFirstAid")}</h3>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("home.quickFirstAidDesc")}</p>
@@ -188,7 +188,7 @@ function Home() {
       <DailyHealthDashboardSection />
 
       <Link to="/pregnancy" className="glass flex items-center gap-5 overflow-hidden rounded-3xl p-5 transition hover:border-primary/30">
-        <img src={pregnancyImage} alt="" width={1504} height={1008} loading="lazy" className="h-28 w-24 shrink-0 rounded-lg object-cover object-left sm:w-40" />
+        <img src={pregnancyImage} alt="" width={1504} height={1008} loading="lazy" decoding="async" className="h-28 w-24 shrink-0 rounded-lg object-cover object-left sm:w-40" />
         <div className="min-w-0"><h2 className="flex items-center gap-2 text-lg font-extrabold"><Baby className="size-5 shrink-0 text-primary" />{pregnancy.title}</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">{pregnancy.subtitle}</p><p className="mt-3 text-sm font-bold text-primary">{pregnancy.begin}</p></div>
         <ChevronLeft className={cn("ms-auto hidden size-5 shrink-0 text-primary sm:block", dir === "ltr" && "rotate-180")} />
       </Link>
